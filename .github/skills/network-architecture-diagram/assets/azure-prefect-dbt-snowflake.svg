@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Azure connectivity for Prefect, dbt Cloud, and Snowflake</title>
+  <desc id="desc">Illustrative network topology. A local desktop opens the Prefect Cloud console over public HTTPS. A Prefect worker on an Azure virtual machine in a private subnet polls Prefect Cloud and triggers dbt Cloud jobs and checks their status over HTTPS. An associated route table sends the subnet's default traffic to the Internet next hop. The Standard public load balancer translates outbound connections to its public frontend IP using an outbound rule for the worker's backend pool. dbt Cloud connects directly to the public Snowflake endpoint to submit SQL. The vendor services sit outside the customer VNet. All address ranges shown are illustrative.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#101C30"/><stop offset="1" stop-color="#08111F"/></linearGradient>
+    <marker id="browser-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#91B5F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="api-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#67E7BE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="sql-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#FFA790" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <symbol id="desktop-icon" viewBox="0 0 48 48">
+      <g fill="none" stroke="#91B5F2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="7" width="40" height="27" rx="4"/><path d="M17 42h14m-7-8v8"/>
+      </g>
+    </symbol>
+    <symbol id="lb-icon" viewBox="0 0 48 48">
+      <g fill="none" stroke="#67E7BE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 14v9M9 33v-4a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v4m-15-10v10"/>
+        <rect x="18" y="2" width="12" height="12" rx="3"/>
+        <rect x="4" y="33" width="10" height="10" rx="2"/><rect x="19" y="33" width="10" height="10" rx="2"/><rect x="34" y="33" width="10" height="10" rx="2"/>
+      </g>
+    </symbol>
+    <symbol id="route-icon" viewBox="0 0 48 48">
+      <g fill="none" stroke="#91B5F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="5" width="38" height="38" rx="6"/><path d="M13 16h21m-7-5 7 5-7 5m8 11H14m7-5-7 5 7 5"/>
+      </g>
+    </symbol>
+    <!-- Service marks reused from the workflow example. Sources:
+         https://www.prefect.io/brand-assets
+         https://github.com/simple-icons/simple-icons/blob/13.0.0/icons/dbt.svg
+         https://github.com/simple-icons/simple-icons/blob/develop/icons/snowflake.svg -->
+    <symbol id="prefect-mark" viewBox="0 0 285 389"><path xmlns="http://www.w3.org/2000/svg" d="M255.517 66.2607L284.065 82.6895L285 83.2285V244.842L284.065 245.381L171.288 310.279V273.12L172.222 272.581L187.012 264.077L206.055 253.104L252.721 226.248V103.969L146.478 165.111V388.148L114.198 368.272V146.528L253.655 66.2607L254.586 65.7266L255.517 66.2607ZM198.418 33.3984L229.775 51.4453L89.3789 132.25V352.985L57.9873 333.655L57.1006 333.11V113.657L196.557 33.3984L197.487 32.8652L198.418 33.3984ZM141.318 0.533203L172.676 18.5791L32.2793 99.3848V317.817L0 297.942V80.8008L139.457 0.533203L140.388 0L141.318 0.533203Z" fill="white" /></symbol>
+    <symbol id="dbt-mark" viewBox="0 0 24 24"><path xmlns="http://www.w3.org/2000/svg" d="M17.9004 9.3763a8.1488 8.1488 0 0 0-3.0421-3.1206l1.7708.8385a10.2874 10.2874 0 0 1 3.74 3.0007l3.234-5.9295a2.8546 2.8546 0 0 0-.0611-2.9604C22.7566.0371 21.2112-.3409 19.9754.3327l-5.8749 3.2101a4.3612 4.3612 0 0 1-4.1761 0L4.1769.408a2.8545 2.8545 0 0 0-2.9592.0632c-1.1673.7853-1.5452 2.33-.8723 3.5655L3.55 9.9106a4.3612 4.3612 0 0 1 0 4.1772l-3.1272 5.743a2.86 2.86 0 0 0 .085 2.9974c.794 1.1438 2.3225 1.5054 3.5448.8385l6.0581-3.3049a10.2877 10.2877 0 0 1-3.0051-3.7454l-.8374-1.7708a8.148 8.148 0 0 0 3.1206 3.0421l10.5832 5.779c1.2213.666 2.7481.3055 3.5426-.8363a2.8699 2.8699 0 0 0 .0796-3.0018L17.9004 9.3763zm3.3801-7.7351c.6022 0 1.0904.4882 1.0904 1.0904s-.4882 1.0904-1.0904 1.0904-1.0904-.4882-1.0904-1.0904.4882-1.0904 1.0904-1.0904zM2.7442 3.822c-.6022 0-1.0904-.4882-1.0904-1.0904s.4882-1.0904 1.0904-1.0904 1.0904.4882 1.0904 1.0904S3.3464 3.822 2.7442 3.822zm0 18.5363c-.6022 0-1.0904-.4882-1.0904-1.0904 0-.6022.4882-1.0904 1.0904-1.0904s1.0904.4882 1.0904 1.0904c0 .6022-.4882 1.0904-1.0904 1.0904zm10.3585-11.4489c-1.2008-.0035-2.177.9672-2.1805 2.1679a2.1738 2.1738 0 0 0 .7052 1.6091c-1.4872-.2091-2.5234-1.5843-2.3142-3.0716.2091-1.4872 1.5843-2.5234 3.0716-2.3142a2.7194 2.7194 0 0 1 2.3142 2.3142 2.1623 2.1623 0 0 0-1.5963-.7054zm8.1778 11.4489c-.6022 0-1.0904-.4882-1.0904-1.0904 0-.6022.4882-1.0904 1.0904-1.0904s1.0904.4882 1.0904 1.0904c0 .6022-.4882 1.0904-1.0904 1.0904z" fill="#FF694B" /></symbol>
+    <symbol id="snowflake-mark" viewBox="0 0 24 24"><path xmlns="http://www.w3.org/2000/svg" d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864" fill="#29B5E8" /></symbol>
+    <style>
+      text { font-family: Aptos, 'Helvetica Neue', Arial, sans-serif; }
+      .title { font-size: 56px; font-weight: 700; fill: #F7FAFF; }
+      .subtitle { font-size: 23px; fill: #B6C5DD; }
+      .boundary-label { font-size: 20px; letter-spacing: 1.1px; font-weight: 700; }
+      .address { font-size: 18px; fill: #B6C5DD; }
+      .name { font-size: 25px; font-weight: 700; fill: #F7FAFF; }
+      .detail { font-size: 18px; fill: #BCCAE0; }
+      .edge-label { font-size: 17px; font-weight: 700; }
+      .legend { font-size: 18px; fill: #BCCAE0; }
+      .card { fill: #142238; stroke: #354A65; stroke-width: 1.5; }
+      .browser { fill: none; stroke: #91B5F2; stroke-width: 2.4; }
+      .api { fill: none; stroke: #67E7BE; stroke-width: 2.8; }
+      .sql { fill: none; stroke: #FFA790; stroke-width: 2.6; }
+      .association { fill: none; stroke: #9AAEC7; stroke-width: 2; stroke-dasharray: 5 6; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#background)"/>
+  <path d="M64 62h52" stroke="#67E7BE" stroke-width="5" stroke-linecap="round"/>
+  <text x="62" y="125" class="title">Azure connectivity for analytics orchestration</text>
+  <text x="64" y="165" class="subtitle">A private Prefect worker reaches vendor-managed services over outbound HTTPS.</text>
+
+  <g id="desktop">
+    <text x="64" y="291" class="boundary-label" fill="#91B5F2">USER NETWORK</text>
+    <rect class="card" x="64" y="318" width="219" height="176" rx="18"/>
+    <use xlink:href="#desktop-icon" x="147.5" y="338" width="52" height="52"/>
+    <text x="173.5" y="429" text-anchor="middle" class="name">Local desktop</text>
+    <text x="173.5" y="460" text-anchor="middle" class="detail">Web browser</text>
+  </g>
+
+  <g id="azure-vnet">
+    <rect x="328" y="242" width="710" height="514" rx="24" fill="#101D31" stroke="#5B82BB" stroke-width="2"/>
+    <text x="354" y="279" class="boundary-label" fill="#A3C3F6">CUSTOMER AZURE VNET</text>
+    <text x="354" y="305" class="address">10.20.0.0/16</text>
+
+    <g id="worker-subnet">
+      <rect x="354" y="327" width="337" height="238" rx="18" fill="#11273A" stroke="#4F8C9A" stroke-width="1.6"/>
+      <text x="376" y="361" class="boundary-label" fill="#9BDED9">PRIVATE WORKER SUBNET</text>
+      <text x="376" y="387" class="address">10.20.1.0/24</text>
+      <rect class="card" x="376" y="414" width="293" height="109" rx="15"/>
+      <use xlink:href="#prefect-mark" x="392" y="444" width="42" height="42"/>
+      <text x="448" y="462" class="name">Prefect worker</text>
+      <text x="448" y="492" class="detail">Azure VM · Process pool</text>
+    </g>
+
+    <g id="egress">
+      <rect class="card" x="755" y="405" width="252" height="132" rx="15"/>
+      <use xlink:href="#lb-icon" x="772" y="429" width="39" height="39"/>
+      <text x="821" y="438" class="name">Load balancer</text>
+      <text x="821" y="466" class="detail">Standard public</text>
+      <text x="774" y="507" class="detail">Outbound SNAT · Public IP</text>
+    </g>
+
+    <g id="routing">
+      <path class="association" d="M522 565v42"/>
+      <text x="537" y="593" class="edge-label" fill="#B6C5DD">Subnet association</text>
+      <rect class="card" x="376" y="607" width="293" height="105" rx="15"/>
+      <use xlink:href="#route-icon" x="395" y="641" width="40" height="40"/>
+      <text x="450" y="650" class="name">Route table</text>
+      <text x="450" y="680" class="detail">0.0.0.0/0 → Internet</text>
+    </g>
+  </g>
+
+  <g id="saas">
+    <rect x="1080" y="242" width="456" height="514" rx="24" fill="#151F33" stroke="#556783" stroke-width="1.7" stroke-dasharray="7 7"/>
+    <text x="1106" y="279" class="boundary-label" fill="#CBD8EC">VENDOR PUBLIC ENDPOINTS</text>
+
+    <rect class="card" x="1240" y="312" width="269" height="100" rx="16"/>
+    <use xlink:href="#prefect-mark" x="1257" y="340" width="43" height="43"/>
+    <text x="1313" y="359" class="name">Prefect Cloud</text>
+    <text x="1313" y="387" class="detail">Console · Work pool</text>
+
+    <rect class="card" x="1240" y="463" width="269" height="103" rx="16"/>
+    <use xlink:href="#dbt-mark" x="1257" y="492" width="44" height="44"/>
+    <text x="1313" y="511" class="name">dbt Cloud</text>
+    <text x="1313" y="539" class="detail">Job API · Job runtime</text>
+
+    <rect class="card" x="1240" y="628" width="269" height="101" rx="16"/>
+    <use xlink:href="#snowflake-mark" x="1257" y="657" width="44" height="44"/>
+    <text x="1313" y="675" class="name">Snowflake</text>
+    <text x="1313" y="703" class="detail">Warehouse</text>
+  </g>
+
+  <g id="connections">
+    <path class="browser" marker-end="url(#browser-arrow)" d="M290 368 H298 Q307 368 307 359 V221 Q307 210 318 210 H1478 Q1490 210 1490 222 V305"/>
+    <text x="773" y="200" text-anchor="middle" class="edge-label" fill="#A9C8F9">Open Prefect console · Public HTTPS 443</text>
+
+    <path class="api" marker-end="url(#api-arrow)" d="M676 474 H748"/>
+    <text x="722" y="455" text-anchor="middle" class="edge-label" fill="#A3F0D4">Egress</text>
+
+    <path class="api" d="M1014 474 H1103"/>
+    <path class="api" marker-end="url(#api-arrow)" d="M1103 474 V374 Q1103 362 1115 362 H1233"/>
+    <path class="api" marker-end="url(#api-arrow)" d="M1103 474 V503 Q1103 515 1115 515 H1233"/>
+    <circle cx="1103" cy="474" r="4" fill="#67E7BE"/>
+    <g text-anchor="middle" class="edge-label" fill="#A3F0D4">
+      <text x="1170" y="331">Poll work pool</text><text x="1170" y="351" class="address">HTTPS 443</text>
+      <text x="1170" y="484">Trigger / poll</text><text x="1170" y="504" class="address">HTTPS 443</text>
+    </g>
+
+    <path class="sql" marker-end="url(#sql-arrow)" d="M1370 573 V621"/>
+    <text x="1384" y="604" class="edge-label" fill="#FFC1B1">Submit SQL · 443</text>
+  </g>
+
+  <path d="M64 794 H1536" stroke="#30425D"/>
+  <g class="legend">
+    <path class="browser" d="M64 828h27"/><text x="102" y="834">Browser</text>
+    <path class="api" d="M213 828h27"/><text x="251" y="834">API traffic</text>
+    <path class="sql" d="M371 828h27"/><text x="409" y="834">Warehouse traffic</text>
+    <path class="association" d="M598 828h27"/><text x="636" y="834">Configuration</text>
+    <text x="1536" y="834" text-anchor="end">Illustrative topology and CIDRs</text>
+  </g>
+</svg>

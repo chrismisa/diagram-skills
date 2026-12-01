@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">From orchestration to transformation</title>
+  <desc id="description">Prefect triggers a dbt Cloud job. dbt Cloud compiles models and submits SQL to Snowflake. Snowflake executes the SQL and returns query results or errors. Prefect checks dbt Cloud for the final run status.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#101C30"/>
+      <stop offset="1" stop-color="#08111F"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#67E7BE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#91B5F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: 'Aptos', 'Helvetica Neue', Arial, sans-serif; }
+      .heading { font-size: 62px; font-weight: 700; fill: #F7FAFF; }
+      .subtitle { font-size: 25px; fill: #B6C5DD; }
+      .role { font-size: 15px; letter-spacing: 2px; font-weight: 700; }
+      .name { font-size: 39px; font-weight: 700; fill: #F7FAFF; }
+      .detail { font-size: 21px; fill: #B6C5DD; }
+      .label { font-size: 19px; font-weight: 600; text-anchor: middle; }
+      .card { fill: #142238; stroke: #344763; stroke-width: 1.5; }
+      .outbound { stroke: #67E7BE; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .inbound { stroke: #91B5F2; stroke-width: 2; fill: none; stroke-dasharray: 5 6; marker-end: url(#return-arrow); }
+      @media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#background)"/>
+  <path d="M96 104 H152" stroke="#67E7BE" stroke-width="5" stroke-linecap="round"/>
+  <text x="96" y="186" class="heading">From orchestration to transformation</text>
+  <text x="98" y="240" class="subtitle">Prefect starts the job, dbt Cloud coordinates the run, and Snowflake executes the SQL.</text>
+
+  <g aria-label="Prefect orchestrates">
+    <rect x="96" y="340" width="288" height="230" rx="20" class="card"/>
+    <svg x="194" y="369" width="92" height="92" viewBox="0 0 285 389" aria-hidden="true">
+      <path d="M255.517 66.2607L284.065 82.6895L285 83.2285V244.842L284.065 245.381L171.288 310.279V273.12L172.222 272.581L187.012 264.077L206.055 253.104L252.721 226.248V103.969L146.478 165.111V388.148L114.198 368.272V146.528L253.655 66.2607L254.586 65.7266L255.517 66.2607ZM198.418 33.3984L229.775 51.4453L89.3789 132.25V352.985L57.9873 333.655L57.1006 333.11V113.657L196.557 33.3984L197.487 32.8652L198.418 33.3984ZM141.318 0.533203L172.676 18.5791L32.2793 99.3848V317.817L0 297.942V80.8008L139.457 0.533203L140.388 0L141.318 0.533203Z" fill="white" />
+    </svg>
+    <text x="240" y="532" class="role" text-anchor="middle" fill="#91B5F2">ORCHESTRATION</text>
+    <text x="240" y="505" class="name" text-anchor="middle">Prefect</text>
+  </g>
+  <g aria-label="dbt Cloud runs the job">
+    <rect x="656" y="340" width="288" height="230" rx="20" class="card"/>
+    <svg x="754" y="369" width="92" height="92" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.9004 9.3763a8.1488 8.1488 0 0 0-3.0421-3.1206l1.7708.8385a10.2874 10.2874 0 0 1 3.74 3.0007l3.234-5.9295a2.8546 2.8546 0 0 0-.0611-2.9604C22.7566.0371 21.2112-.3409 19.9754.3327l-5.8749 3.2101a4.3612 4.3612 0 0 1-4.1761 0L4.1769.408a2.8545 2.8545 0 0 0-2.9592.0632c-1.1673.7853-1.5452 2.33-.8723 3.5655L3.55 9.9106a4.3612 4.3612 0 0 1 0 4.1772l-3.1272 5.743a2.86 2.86 0 0 0 .085 2.9974c.794 1.1438 2.3225 1.5054 3.5448.8385l6.0581-3.3049a10.2877 10.2877 0 0 1-3.0051-3.7454l-.8374-1.7708a8.148 8.148 0 0 0 3.1206 3.0421l10.5832 5.779c1.2213.666 2.7481.3055 3.5426-.8363a2.8699 2.8699 0 0 0 .0796-3.0018L17.9004 9.3763zm3.3801-7.7351c.6022 0 1.0904.4882 1.0904 1.0904s-.4882 1.0904-1.0904 1.0904-1.0904-.4882-1.0904-1.0904.4882-1.0904 1.0904-1.0904zM2.7442 3.822c-.6022 0-1.0904-.4882-1.0904-1.0904s.4882-1.0904 1.0904-1.0904 1.0904.4882 1.0904 1.0904S3.3464 3.822 2.7442 3.822zm0 18.5363c-.6022 0-1.0904-.4882-1.0904-1.0904 0-.6022.4882-1.0904 1.0904-1.0904s1.0904.4882 1.0904 1.0904c0 .6022-.4882 1.0904-1.0904 1.0904zm10.3585-11.4489c-1.2008-.0035-2.177.9672-2.1805 2.1679a2.1738 2.1738 0 0 0 .7052 1.6091c-1.4872-.2091-2.5234-1.5843-2.3142-3.0716.2091-1.4872 1.5843-2.5234 3.0716-2.3142a2.7194 2.7194 0 0 1 2.3142 2.3142 2.1623 2.1623 0 0 0-1.5963-.7054zm8.1778 11.4489c-.6022 0-1.0904-.4882-1.0904-1.0904 0-.6022.4882-1.0904 1.0904-1.0904s1.0904.4882 1.0904 1.0904c0 .6022-.4882 1.0904-1.0904 1.0904z" fill="#FF694B" />
+    </svg>
+    <text x="800" y="532" class="role" text-anchor="middle" fill="#FFA790">TRANSFORMATION</text>
+    <text x="800" y="505" class="name" text-anchor="middle">dbt Cloud</text>
+  </g>
+  <g aria-label="Snowflake executes SQL">
+    <rect x="1216" y="340" width="288" height="230" rx="20" class="card"/>
+    <svg x="1314" y="369" width="92" height="92" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864" fill="#29B5E8" />
+    </svg>
+    <text x="1360" y="532" class="role" text-anchor="middle" fill="#67E7BE">DATA WAREHOUSE</text>
+    <text x="1360" y="505" class="name" text-anchor="middle">Snowflake</text>
+  </g>
+
+  <g>
+    <text x="520" y="420" class="label" fill="#A3F0D4">Trigger job via API</text>
+    <path d="M398 445 H642" class="outbound"/>
+    <text x="1080" y="420" class="label" fill="#A3F0D4">Submit SQL</text>
+    <path d="M958 445 H1202" class="outbound"/>
+    <path d="M1202 485 H958" class="inbound"/>
+    <text x="1080" y="517" class="label" fill="#BDD2F6">Query results or errors</text>
+    <path d="M642 485 H398" class="inbound"/>
+    <text x="520" y="517" class="label" fill="#BDD2F6">Job status via polling</text>
+  </g>
+
+  <!-- One loop depicts a simplified run. Forward calls precede the corresponding feedback. -->
+  <g class="pulse" aria-hidden="true">
+    <circle r="7" fill="#D7FFF0" opacity="0">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M400 445 H630" keyPoints="0;1;1" keyTimes="0;.17;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.02;.14;.17;1"/>
+    </circle>
+    <circle r="7" fill="#D7FFF0" opacity="0">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M960 445 H1190" keyPoints="0;0;1;1" keyTimes="0;.21;.38;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.21;.23;.35;.38;1"/>
+    </circle>
+    <circle r="7" fill="#DBE9FF" opacity="0">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M1200 485 H970" keyPoints="0;0;1;1" keyTimes="0;.49;.66;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.49;.51;.63;.66;1"/>
+    </circle>
+    <circle r="7" fill="#DBE9FF" opacity="0">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M640 485 H410" keyPoints="0;0;1;1" keyTimes="0;.71;.88;1" calcMode="linear"/>
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.71;.73;.85;.88;1"/>
+    </circle>
+  </g>
+
+  <path d="M96 723 H1504" stroke="#2E405B"/>
+  <path d="M98 768 H137" class="outbound"/>
+  <text x="156" y="775" class="detail">Job trigger and SQL submission</text>
+  <path d="M548 768 H587" class="inbound"/>
+  <text x="606" y="775" class="detail">Query feedback and job status</text>
+  <text x="1504" y="775" text-anchor="end" class="detail">Illustrative run sequence</text>
+</svg>
