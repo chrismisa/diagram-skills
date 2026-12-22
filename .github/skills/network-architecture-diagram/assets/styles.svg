@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Choose a diagram style</title>
+  <desc id="desc">The same Client to Gateway to Service flow in four styles, ordered from top left to bottom right. Apple-inspired, Night Transit, Editorial and Original Dark Navy.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#f4f8ff"/><stop offset="1" stop-color="#e9e5ff"/>
+    </linearGradient>
+    <linearGradient id="tile" x2="0" y2="1">
+      <stop stop-color="#55bcff"/><stop offset="1" stop-color="#075be1"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#3a5375" opacity=".44"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <style>
+      text { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 21px; text-anchor: middle; font-weight: 600; }
+      .heading { text-anchor: start; font-weight: 700; font-size: 35px; letter-spacing: -1px; }
+      .print { font-family: Georgia, serif; font-weight: 400; font-size: 39px; }
+      .navy { font-family: Aptos, 'Helvetica Neue', Arial, sans-serif; }
+      @media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#d3d9e2"/>
+<g transform="translate(0 0)">
+  <rect width="632" height="352" fill="url(#paper)"/>
+  <text x="40" y="65" class="heading" fill="#191a20">1. Apple-inspired</text>
+  <rect x="71" y="155" width="90" height="90" rx="23" fill="#364981" opacity=".15" filter="url(#soft)"/>
+  <rect x="70" y="145" width="92" height="92" rx="23" fill="#fff" stroke="white"/>
+  <path transform="translate(116 191) scale(1.16)" d="M-21 -16H21V10H-21ZM0 10V18M-9 18H9" fill="none" stroke="#1666dc" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="277" fill="#191a20">Client</text>
+  <path d="M176 191H256M247 183L256 191L247 199" stroke="#929aad" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="271" y="155" width="90" height="90" rx="23" fill="#364981" opacity=".15" filter="url(#soft)"/>
+  <rect x="270" y="145" width="92" height="92" rx="23" fill="url(#tile)" stroke="white"/>
+  <path transform="translate(316 191) scale(1.16)" d="M-20 -8H18L10 -16M18 -8L10 0M20 9H-18L-10 1M-18 9L-10 17" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="316" y="277" fill="#191a20">Gateway</text>
+  <path d="M376 191H456M447 183L456 191L447 199" stroke="#929aad" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="471" y="155" width="90" height="90" rx="23" fill="#364981" opacity=".15" filter="url(#soft)"/>
+  <rect x="470" y="145" width="92" height="92" rx="23" fill="#fff" stroke="white"/>
+  <path transform="translate(516 191) scale(1.16)" d="M-19 -16H19V-3H-19ZM-19 3H19V16H-19ZM-12 -9H-10M-12 10H-10" fill="none" stroke="#7941ca" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="516" y="277" fill="#191a20">Service</text>
+</g>
+<g transform="translate(648 0)">
+  <rect width="632" height="352" fill="#091528"/>
+  <rect width="632" height="352" fill="url(#dots)"/>
+  <text x="40" y="65" class="heading" fill="#f6f9ff">2. Night Transit</text>
+  <circle cx="116" cy="191" r="47" fill="#0f1d32" stroke="#52ebca" stroke-width="2"/>
+  <path transform="translate(116 191) scale(1.16)" d="M-21 -16H21V10H-21ZM0 10V18M-9 18H9" fill="none" stroke="#52ebca" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="277" fill="#f6f9ff">Client</text>
+  <path d="M160 191H272" stroke="#52ebca" stroke-width="13" opacity=".18" filter="url(#soft)"/>
+  <path d="M160 191H272M207 183L216 191L207 199" stroke="#52ebca" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle class="pulse" r="4.5" fill="#fff" opacity="0">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M160 191H272" keyPoints="0;0;1;1" keyTimes="0;.01;.46;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.01;.06;.41;.46;1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="316" cy="191" r="47" fill="#0f1d32" stroke="#52ebca" stroke-width="2"/>
+  <path transform="translate(316 191) scale(1.16)" d="M-20 -8H18L10 -16M18 -8L10 0M20 9H-18L-10 1M-18 9L-10 17" fill="none" stroke="#52ebca" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="316" y="277" fill="#f6f9ff">Gateway</text>
+  <path d="M360 191H472" stroke="#ff9869" stroke-width="13" opacity=".18" filter="url(#soft)"/>
+  <path d="M360 191H472M407 183L416 191L407 199" stroke="#ff9869" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle class="pulse" r="4.5" fill="#fff" opacity="0">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M360 191H472" keyPoints="0;0;1;1" keyTimes="0;.51;.96;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.51;.56;.91;.96;1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="516" cy="191" r="47" fill="#0f1d32" stroke="#ff9869" stroke-width="2"/>
+  <path transform="translate(516 191) scale(1.16)" d="M-19 -16H19V-3H-19ZM-19 3H19V16H-19ZM-12 -9H-10M-12 10H-10" fill="none" stroke="#ff9869" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="516" y="277" fill="#f6f9ff">Service</text>
+</g>
+<g transform="translate(0 368)">
+  <rect width="632" height="352" fill="#faf6ed"/>
+  <rect x="414" width="218" height="352" fill="#0c413a"/>
+  <text x="40" y="65" class="heading print" fill="#0c413a">3. Editorial</text>
+  <path d="M40 93H374M448 93H596" stroke="#96ad9f"/>
+  <path transform="translate(116 191) scale(1.42)" d="M-21 -16H21V10H-21ZM0 10V18M-9 18H9" fill="none" stroke="#0c413a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="277" fill="#0c413a">Client</text>
+  <path d="M176 191H256M247 183L256 191L247 199" stroke="#0c413a" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path transform="translate(316 191) scale(1.42)" d="M-20 -8H18L10 -16M18 -8L10 0M20 9H-18L-10 1M-18 9L-10 17" fill="none" stroke="#0c413a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="316" y="277" fill="#0c413a">Gateway</text>
+  <path d="M376 191H456M447 183L456 191L447 199" stroke="#ce7450" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path transform="translate(516 191) scale(1.42)" d="M-19 -16H19V-3H-19ZM-19 3H19V16H-19ZM-12 -9H-10M-12 10H-10" fill="none" stroke="#fffdf5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="516" y="277" fill="#fffdf5">Service</text>
+</g>
+<g transform="translate(648 368)">
+  <rect width="632" height="352" fill="#0e1a2d"/>
+  <text x="40" y="65" class="heading navy" fill="#f7faff">4. Original Dark Navy</text>
+  <path d="M40 91H92" stroke="#67e7be" stroke-width="4" stroke-linecap="round"/>
+  <rect x="45" y="127" width="142" height="164" rx="17" fill="#142238" stroke="#344763" stroke-width="1.5"/>
+  <path transform="translate(116 191) scale(1.16)" d="M-21 -16H21V10H-21ZM0 10V18M-9 18H9" fill="none" stroke="#91b5f2" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="257" fill="#f7faff" class="navy">Client</text>
+  <path d="M196 191H236M227 183L236 191L227 199" stroke="#67e7be" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="245" y="127" width="142" height="164" rx="17" fill="#142238" stroke="#344763" stroke-width="1.5"/>
+  <path transform="translate(316 191) scale(1.16)" d="M-20 -8H18L10 -16M18 -8L10 0M20 9H-18L-10 1M-18 9L-10 17" fill="none" stroke="#67e7be" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="316" y="257" fill="#f7faff" class="navy">Gateway</text>
+  <path d="M396 191H436M427 183L436 191L427 199" stroke="#67e7be" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="445" y="127" width="142" height="164" rx="17" fill="#142238" stroke="#344763" stroke-width="1.5"/>
+  <path transform="translate(516 191) scale(1.16)" d="M-19 -16H19V-3H-19ZM-19 3H19V16H-19ZM-12 -9H-10M-12 10H-10" fill="none" stroke="#ffa790" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="516" y="257" fill="#f7faff" class="navy">Service</text>
+</g>
+</svg>
